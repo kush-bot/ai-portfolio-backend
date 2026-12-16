@@ -7,20 +7,28 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "npx tsx watch ./src/server.ts",
     "start": "node dist/server.js",
-    "build": "tsc"  
-},
+    "build": "tsc"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "dotenv": "^18.0.10",
+    "drizzle-kit": "^1.0.0-rc.6",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
-    "express": "^5.3.0"
+    "@types/jsonwebtoken": "^9.0.10",
+    "bcrypt": "^6.0.0",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "postgres": "^4.3.0"
   }
 }
