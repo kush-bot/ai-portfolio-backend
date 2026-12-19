@@ -8,6 +8,8 @@ import { generateToken } from './jwt.js';
 const router = Router();
 
 router.get('/google',(req:Request,res:Response)=>{
+
+
     const params = new URLSearchParams({
         client_id:process.env.GOOGLE_CLIENT_ID!,
         redirect_uri:process.env.GOOGLE_REDIRECT_URI!,
@@ -17,7 +19,7 @@ router.get('/google',(req:Request,res:Response)=>{
         prompt: 'consent',
     })
 
-    console.log("redirecting   ")
+
     res.redirect(`${process.env.GOOGLE_AUTH_URL!}?${params.toString()}`);
 
 })
@@ -27,8 +29,8 @@ router.get('/google',(req:Request,res:Response)=>{
 router.get('/google/callback',async(req:Request,res:Response)=>{
     const code = req.query.code as string;
     if(!code){
-        res.redirect(`${process.env.FRONTEND_URL}/login?error="no_code`);
-    }1
+        return res.redirect(`${process.env.FRONTEND_URL}/login?error="no_code`);
+    }
 
 
     try{
@@ -68,16 +70,15 @@ router.get('/google/callback',async(req:Request,res:Response)=>{
 
         res.cookie('token',token,{
             httpOnly:true,
-            secure:false,
+            secure:process.env.NODE_ENV=== "production" ? true : false,
             maxAge:60*60*1000,
-            sameSite:"none",
+            sameSite:"lax",
             path:'/'
         });
 
 
-        return res.status(200).json({
-            user:appUser,
-        });
+        console.log("redirecting to dashboard")
+        return res.redirect(`${process.env.FRONTEND_URL!}/dashboard`)
 
         
     }catch(err){
