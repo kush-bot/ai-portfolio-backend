@@ -3,8 +3,10 @@ import { verifyToken } from "../routes/jwt.js";
 
 
 export function authenticate(req:Request,res:Response,next:NextFunction){
+        console.log("the request came",req.cookies)
         try{
             const token  = req.cookies.token;
+            console.log("requesr came token ",token);
 
             if(!token){
                 return  res.status(400).json({

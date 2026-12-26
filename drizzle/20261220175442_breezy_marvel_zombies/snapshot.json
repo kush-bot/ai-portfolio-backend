@@ -2,11 +2,28 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "a5229e62-a6a3-444a-af24-131514519a13",
+  "id": "a474c8be-9c01-428c-94a8-fbebf3e20c8d",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
   "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "exchange"
+      ],
+      "writes": [
+        "s|enum|public.exchange",
+        "n|enum|public.exchange",
+        "e|enum|public.exchange",
+        "n|type|public.exchange"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
     {
       "statementType": "create_table",
       "statementTarget": [
@@ -27,6 +44,49 @@
       "reads": [
         "n|sch|public"
       ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_refernces"
+      ],
+      "writes": [
+        "s|tbl|public.user_refernces",
+        "n|tbl|public.user_refernces",
+        "e|tbl|public.user_refernces",
+        "n|rel|public.user_refernces",
+        "n|type|public.user_refernces",
+        "n|rel|public.user_refernces_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.exchange"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_refernces"
+      ],
+      "writes": [
+        "s|fk|public.user_refernces.user_refernces_user_id_user_id_fkey",
+        "n|fk|public.user_refernces.user_refernces_user_id_user_id_fkey",
+        "e|fk|public.user_refernces.user_refernces_user_id_user_id_fkey",
+        "n|con|public.user_refernces.user_refernces_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_refernces",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.user_refernces.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
     }
   ],
   "ddl": [
@@ -35,6 +95,21 @@
       "name": "user",
       "isRlsEnabled": false,
       "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_refernces",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "exchange",
+      "values": [
+        "nse",
+        "bse"
+      ],
+      "entityType": "enums"
     },
     {
       "schema": "public",
@@ -125,10 +200,76 @@
     },
     {
       "schema": "public",
+      "table": "user_refernces",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_refernces",
+      "name": "exchange",
+      "type": "exchange",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'nse'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_refernces",
+      "name": "quick_look_stocks",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_refernces",
+      "name": "user_refernces_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
       "table": "user",
       "name": "user_pkey",
       "columns": [
         "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_refernces",
+      "name": "user_refernces_pkey",
+      "columns": [
+        "user_id"
       ],
       "nameExplicit": false,
       "entityType": "pks"

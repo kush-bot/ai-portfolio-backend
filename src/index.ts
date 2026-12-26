@@ -6,15 +6,22 @@ import { verifyToken } from "./routes/jwt.js";
 import { authenticate } from "./middleware/authenticate.js";
 import upstoxRouter from './routes/upstox/upstoxRouter.js';
 import userRouter  from './routes/user.js';
+import cookieParser from "cookie-parser";
 import cors from 'cors';
 
 const app:Express = express();
 
 app.use(express.json());
+
 app.use(cors({
-    origin:"*",
-    credentials:true
-}))
+  origin:(origin,callback)=>{
+    callback(null,origin)
+  },
+  credentials:true
+}));
+app.use(cookieParser());
+
+
 app.use('/auth',authRouter);
 app.use(authenticate);
 app.use('/market/upstox',upstoxRouter);

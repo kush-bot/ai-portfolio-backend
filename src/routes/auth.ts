@@ -1,9 +1,10 @@
 import {Router} from 'express';
 import type { Request,Response } from 'express';
 import db from '../db/db.js';
-import { createUSer, getUSer, userExists, userTable } from '../db/schema/user.js';
+import { createUSer, getUSer, registerUser, userExists, userTable } from '../db/schema/user.js';
 import { toDbUser } from '../types/user.js';
 import { generateToken } from './jwt.js';
+import { register } from 'node:module';
  
 const router = Router();
 
@@ -61,7 +62,7 @@ router.get('/google/callback',async(req:Request,res:Response)=>{
         const exists = await userExists(user);
 
         if(!exists){
-            createUSer(toDbUser(user,token_res.access_token));
+            await registerUser(toDbUser(user,token_res.access_token))
         }
 
         const appUser = await getUSer(user.email);
